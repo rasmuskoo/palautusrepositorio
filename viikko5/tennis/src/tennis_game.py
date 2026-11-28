@@ -1,4 +1,7 @@
 SCORE_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
+DEUCE_THRESHOLD = 3
+ENDGAME_THRESHOLD = 4
+WINNING_MARGIN = 2
 
 
 class TennisGame:
@@ -20,7 +23,7 @@ class TennisGame:
 
         if self.player1_score == self.player2_score:
             score = self._tied_score()
-        elif self.player1_score >= 4 or self.player2_score >= 4:
+        elif self.player1_score >= ENDGAME_THRESHOLD or self.player2_score >= ENDGAME_THRESHOLD:
             score = self._endgame_score()
         else:
             score = self._normal_score()
@@ -28,7 +31,7 @@ class TennisGame:
         return score
 
     def _tied_score(self):
-        if self.player1_score >= 3:
+        if self.player1_score >= DEUCE_THRESHOLD:
             return "Deuce"
         return SCORE_NAMES[self.player1_score] + "-All"
 
@@ -39,7 +42,7 @@ class TennisGame:
             return "Advantage player1"
         if point_difference == -1:
             return "Advantage player2"
-        if point_difference >= 2:
+        if point_difference >= WINNING_MARGIN:
             return "Win for player1"
         return "Win for player2"
 
