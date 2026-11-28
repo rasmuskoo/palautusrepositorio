@@ -20,21 +20,7 @@ class TennisGame:
         elif self.player1_score >= 4 or self.player2_score >= 4:
             score = self._endgame_score()
         else:
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.player1_score
-                else:
-                    score = score + "-"
-                    temp_score = self.player2_score
-
-                if temp_score == 0:
-                    score = score + "Love"
-                elif temp_score == 1:
-                    score = score + "Fifteen"
-                elif temp_score == 2:
-                    score = score + "Thirty"
-                elif temp_score == 3:
-                    score = score + "Forty"
+            score = self._normal_score()
 
         return score
 
@@ -57,3 +43,15 @@ class TennisGame:
         if point_difference >= 2:
             return "Win for player1"
         return "Win for player2"
+
+    def _normal_score(self):
+        return self._score_name(self.player1_score) + "-" + self._score_name(self.player2_score)
+
+    def _score_name(self, points):
+        if points == 0:
+            return "Love"
+        if points == 1:
+            return "Fifteen"
+        if points == 2:
+            return "Thirty"
+        return "Forty"
