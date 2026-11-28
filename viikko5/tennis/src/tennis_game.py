@@ -1,3 +1,6 @@
+SCORE_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
+
+
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
@@ -25,13 +28,9 @@ class TennisGame:
         return score
 
     def _tied_score(self):
-        if self.player1_score == 0:
-            return "Love-All"
-        if self.player1_score == 1:
-            return "Fifteen-All"
-        if self.player1_score == 2:
-            return "Thirty-All"
-        return "Deuce"
+        if self.player1_score >= 3:
+            return "Deuce"
+        return SCORE_NAMES[self.player1_score] + "-All"
 
     def _endgame_score(self):
         point_difference = self.player1_score - self.player2_score
@@ -48,10 +47,4 @@ class TennisGame:
         return self._score_name(self.player1_score) + "-" + self._score_name(self.player2_score)
 
     def _score_name(self, points):
-        if points == 0:
-            return "Love"
-        if points == 1:
-            return "Fifteen"
-        if points == 2:
-            return "Thirty"
-        return "Forty"
+        return SCORE_NAMES[points]
