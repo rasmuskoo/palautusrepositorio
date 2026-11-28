@@ -16,14 +16,7 @@ class TennisGame:
         temp_score = 0
 
         if self.player1_score == self.player2_score:
-            if self.player1_score == 0:
-                score = "Love-All"
-            elif self.player1_score == 1:
-                score = "Fifteen-All"
-            elif self.player1_score == 2:
-                score = "Thirty-All"
-            else:
-                score = "Deuce"
+            score = self._tied_score()
         elif self.player1_score >= 4 or self.player2_score >= 4:
             minus_result = self.player1_score - self.player2_score
 
@@ -53,3 +46,12 @@ class TennisGame:
                     score = score + "Forty"
 
         return score
+
+    def _tied_score(self):
+        if self.player1_score == 0:
+            return "Love-All"
+        if self.player1_score == 1:
+            return "Fifteen-All"
+        if self.player1_score == 2:
+            return "Thirty-All"
+        return "Deuce"
