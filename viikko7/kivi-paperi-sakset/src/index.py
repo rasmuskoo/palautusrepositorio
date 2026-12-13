@@ -1,7 +1,4 @@
-from kps_pelaaja_vs_pelaaja import KPSPelaajaVsPelaaja
-from kps_tekoaly import KPSTekoaly
-from tekoaly import Tekoaly
-from tekoaly_parannettu import TekoalyParannettu
+from peli_tehdas import luo_peli
 
 
 def main():
@@ -14,30 +11,15 @@ def main():
               )
 
         vastaus = input()
+        peli = luo_peli(vastaus[-1:])
 
-        if vastaus.endswith("a"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
-
-            kaksinpeli = KPSPelaajaVsPelaaja()
-            kaksinpeli.pelaa()
-        elif vastaus.endswith("b"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
-
-            yksinpeli = KPSTekoaly(Tekoaly())
-            yksinpeli.pelaa()
-        elif vastaus.endswith("c"):
-            print(
-                "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            )
-
-            haastava_yksinpeli = KPSTekoaly(TekoalyParannettu(10))
-            haastava_yksinpeli.pelaa()
-        else:
+        if peli is None:
             break
+
+        print(
+            "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+        )
+        peli.pelaa()
 
 
 if __name__ == "__main__":
